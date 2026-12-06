@@ -1,0 +1,42 @@
+"""
+Fase 5 - Evaluación Final POA
+Problema 3: Reabastecimiento de inventario
+
+El programa compara el stock actual de cada artículo con su stock mínimo
+y calcula la cantidad exacta que debe solicitarse.
+"""
+
+def calcular_cantidad_pedir(stock_actual, stock_minimo):
+    """Devuelve las unidades necesarias para alcanzar el stock mínimo."""
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def mostrar_reabastecimiento(inventario):
+    """Muestra el nombre de cada artículo y la cantidad que debe pedirse."""
+    print("\nREPORTE DE REABASTECIMIENTO")
+    print("-" * 45)
+    for articulo in inventario:
+        codigo, nombre, stock_actual, stock_minimo = articulo
+        cantidad = calcular_cantidad_pedir(stock_actual, stock_minimo)
+        print(f"{nombre}: solicitar {cantidad} unidades.")
+    print("-" * 45)
+
+
+def main():
+    # Matriz con cinco artículos:
+    # [código, nombre, stock actual, stock mínimo requerido]
+    inventario = [
+        ["001", "Arroz", 5, 20],
+        ["002", "Azúcar", 25, 10],
+        ["003", "Aceite", 3, 15],
+        ["004", "Leche", 8, 12],
+        ["005", "Sal", 30, 10],
+    ]
+
+    mostrar_reabastecimiento(inventario)
+
+
+if __name__ == "__main__":
+    main()
